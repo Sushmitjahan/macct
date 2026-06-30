@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Signature & Message Authentication Online CT</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Digital Signature & Message Authentication CT</h1>
+      <p>Auto-evaluated online class test with student camera mode and teacher preview mode.</p>
+    </div>
+    <div class="status-pill" id="modePill">Not started</div>
+  </header>
+
+  <main>
+    <section id="entryScreen" class="card">
+      <h2>Entry</h2>
+      <p class="notice"><strong>Student Exam Mode</strong> requires camera permission and fullscreen. <strong>Teacher Preview Mode</strong> does not require camera, but every report generated from teacher mode is marked as <em>NOT VALID FOR STUDENT SUBMISSION</em>.</p>
+
+      <div class="grid two">
+        <div class="entry-box student-box">
+          <h3>Student Enter</h3>
+          <p>Camera is required. If camera permission is denied, exam will not start.</p>
+          <button id="studentEnterBtn" class="primary">Enter as Student</button>
+        </div>
+        <div class="entry-box teacher-box">
+          <h3>Teacher Enter</h3>
+          <p>No camera required. Use this only for testing, previewing, and checking the CT.</p>
+          <button id="teacherEnterBtn" class="secondary">Enter as Teacher</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="setupScreen" class="card hidden">
+      <h2 id="setupTitle">Setup</h2>
+      <div id="teacherWarning" class="danger hidden">
+        <strong>TEACHER PREVIEW MODE:</strong> Camera is disabled. Any downloaded report will contain a teacher-mode flag and will not be valid for student submission.
+      </div>
+
+      <div class="grid two">
+        <label>
+          Student Name
+          <input id="studentName" type="text" placeholder="Enter full name" autocomplete="off" />
+        </label>
+        <label>
+          Student ID / Roll
+          <input id="studentId" type="text" placeholder="Example: 223311001" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label>
+          Section / Batch
+          <input id="studentSection" type="text" placeholder="Example: 62A" autocomplete="off" />
+        </label>
+        <label>
+          Teacher Passcode <span id="teacherPassHint" class="muted hidden">required for teacher mode</span>
+          <input id="teacherPasscode" type="password" placeholder="Only for teacher mode" autocomplete="off" />
+        </label>
+      </div>
+
+      <div id="cameraBox" class="camera-box hidden">
+        <video id="cameraPreview" autoplay playsinline muted></video>
+        <canvas id="hiddenCanvas" class="hidden"></canvas>
+        <div>
+          <p id="cameraStatus">Camera not started.</p>
+          <p class="muted">The current version does not record video. It only keeps live camera on and stores proctoring flags.</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="startExamBtn" class="primary">Start CT</button>
+        <button id="backBtn" class="ghost">Back</button>
+      </div>
+    </section>
+
+    <section id="examScreen" class="hidden">
+      <div class="exam-header card sticky">
+        <div>
+          <h2>Class Test</h2>
+          <p id="examMeta">Digital Signature and Message Authentication</p>
+        </div>
+        <div class="timer" id="timer">35:00</div>
+        <button id="submitBtnTop" class="danger-btn">Submit CT</button>
+      </div>
+
+      <div id="teacherModeBanner" class="danger hidden">
+        TEACHER PREVIEW MODE — Camera not required. Report will be flagged as teacher mode / invalid for student submission.
+      </div>
+
+      <div class="layout">
+        <aside class="card proctor-panel">
+          <h3>Proctoring</h3>
+          <p><strong>Mode:</strong> <span id="modeLabel">-</span></p>
+          <p><strong>Camera:</strong> <span id="cameraLabel">-</span></p>
+          <p><strong>Flags:</strong> <span id="flagCount">0</span></p>
+          <video id="examCameraPreview" autoplay playsinline muted class="small-video hidden"></video>
+          <ul id="flagList" class="flag-list"></ul>
+        </aside>
+
+        <form id="questionForm" class="questions"></form>
+      </div>
+
+      <div class="card actions bottom-actions">
+        <button id="submitBtnBottom" type="button" class="danger-btn">Submit CT</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="card hidden">
+      <h2>Result</h2>
+      <div id="resultSummary"></div>
+      <div class="actions">
+        <button id="downloadJsonBtn" class="primary">Download JSON Report</button>
+        <button id="downloadCsvBtn" class="secondary">Download CSV Report</button>
+        <button id="printBtn" class="ghost">Print Result</button>
+      </div>
+      <div id="answerReview" class="answer-review"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Static GitHub Pages version. For tamper-proof submission, connect a backend such as Firebase, Supabase, or Google Apps Script.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
